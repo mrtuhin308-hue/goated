@@ -1,0 +1,169 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --color-orca-black: #000000;
+  --color-orca-sage: #B4D580;
+  --color-orca-teal: #0B2E33;
+  --color-orca-surface: #0D1110;
+  --color-orca-card: #121716;
+  --color-orca-border: #1F2E30;
+}
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --orca-black: #000000;
+    --orca-sage: #B4D580;
+    --orca-teal: #0B2E33;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #000000;
+    color: #F4F7F2;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    background-color: #000000;
+    color: #F4F7F2;
+  }
+}
+
+/* Harmonize legacy slate/navy/emerald classes seamlessly onto ORCA's exact 3-color palette */
+.dark .bg-\[\#080D14\],
+.dark .bg-\[\#0D1724\] {
+  background-color: #000000 !important;
+}
+.dark .bg-\[\#101B2A\] {
+  background-color: #0C1415 !important;
+}
+.dark .bg-\[\#132337\],
+.dark .bg-\[\#142337\] {
+  background-color: #0F1A1B !important;
+}
+.dark .bg-\[\#182B40\]\/60 {
+  background-color: rgba(11, 46, 51, 0.65) !important;
+}
+.dark .border-\[\#1E3148\] {
+  border-color: #1A3337 !important;
+}
+.dark .divide-\[\#1E3148\] > :not(:last-child) {
+  border-color: #1A3337 !important;
+}
+.text-\[\#22C55E\] {
+  color: #B4D580 !important;
+}
+.bg-\[\#22C55E\] {
+  background-color: #B4D580 !important;
+}
+.hover\:bg-\[\#16A34A\]:hover {
+  background-color: #A2C76B !important;
+}
+.border-\[\#22C55E\],
+.focus\:border-\[\#22C55E\]:focus {
+  border-color: #B4D580 !important;
+}
+.bg-\[\#22C55E\]\/10,
+.bg-\[\#22C55E\]\/12,
+.bg-\[\#22C55E\]\/15 {
+  background-color: rgba(180, 213, 128, 0.14) !important;
+}
+.border-\[\#22C55E\]\/40,
+.border-\[\#22C55E\]\/50,
+.border-\[\#22C55E\]\/60,
+.hover\:border-\[\#22C55E\]:hover,
+.hover\:border-\[\#22C55E\]\/60:hover {
+  border-color: rgba(180, 213, 128, 0.5) !important;
+}
+.text-\[\#86D6A5\] {
+  color: #B4D580 !important;
+}
+.bg-\[\#86D6A5\] {
+  background-color: #9DC169 !important;
+}
+.text-\[\#38BDF8\],
+.text-sky-400 {
+  color: #B4D580 !important;
+}
+.bg-\[\#38BDF8\],
+.bg-sky-400 {
+  background-color: #0B2E33 !important;
+}
+.accent-\[\#22C55E\] {
+  accent-color: #B4D580 !important;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hatch progress bar inspired by FW Mentorship screenshot */
+.orca-hatch-track {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.14) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+}
+
+.orca-hatch-track-light {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgba(0, 0, 0, 0.14),
+    rgba(0, 0, 0, 0.14) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(180, 213, 128, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(180, 213, 128, 0.42);
+}
+
+/* KaTeX dark mode contrast polish */
+.dark .katex {
+  color: #F4F7F2;
+}
+
+.katex-display {
+  margin: 0.5rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

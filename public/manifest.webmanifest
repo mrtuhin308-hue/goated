@@ -1,0 +1,16 @@
+{
+  "name": "ORCA — Academic Productivity Platform",
+  "short_name": "ORCA",
+  "description": "ORCA personal academic productivity platform with syllabus tracking, smart planner, 50 Day Endgame, WIFEY study routines, revisions, exam configuration, Study Tube, and Study Music.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}
